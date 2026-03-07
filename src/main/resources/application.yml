@@ -1,1 +1,17 @@
-spring.application.name=Currency-exchange
+spring:
+  application:
+  name: Currency-exchange
+
+  datasource:
+   url: jdbc:postgresql://localhost:5432/currency_exchange
+   username: postgres
+   password: Ishd@ntos096
+   driver-class-name: org.postgresql.Driver
+  jpa:
+   hibernate:
+    ddl-auto: update
+   how-sql: true
+
+api:
+  exchangerate:
+   url: https://v6.exchangerate-api.com/v6/8fe4dd9939ee85360e069fdb/latest/USD

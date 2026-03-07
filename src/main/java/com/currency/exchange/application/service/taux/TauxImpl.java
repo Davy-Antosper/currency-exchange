@@ -6,10 +6,12 @@ import com.currency.exchange.application.port.output.repository.HistoriqueTauxPo
 import com.currency.exchange.domain.model.TauxOfficiel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.Map;
 
+@Service
 public class TauxImpl implements ITaux{
     private final HistoriqueTauxPort historiqueTauxPort;
     private final TauxCachePort tauxCachePort;

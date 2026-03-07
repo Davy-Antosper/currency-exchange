@@ -1,5 +1,4 @@
-{
-  "countries": [
+ [
     { "code": "DZ", "name": "Algérie", "currency": "DZD", "region": "Afrique du Nord" },
     { "code": "AO", "name": "Angola", "currency": "AOA", "region": "Afrique Centrale" },
     { "code": "BJ", "name": "Bénin", "currency": "XOF", "region": "Afrique de l'Ouest" },
@@ -55,4 +54,3 @@
     { "code": "ZM", "name": "Zambie", "currency": "ZMW", "region": "Afrique de l'Est" },
     { "code": "ZW", "name": "Zimbabwe", "currency": "ZWL", "region": "Afrique Australe" }
   ]
-}

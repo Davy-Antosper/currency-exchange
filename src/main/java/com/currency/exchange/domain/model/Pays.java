@@ -11,21 +11,21 @@ public class Pays {
 
 
     public Pays(String code, String nom, String devise) {
-        if(code == null || code.length()!=3){
-            throw  new CodePaysInvalide("Le code doit etre egale a 3");
+        if(code == null || code.length() != 2) {
+            throw new CodePaysInvalide("Le code doit être égal à 2");
         }
-        if(!code.matches("[A-Z]{3}")){
-            throw  new CodePaysInvalide("Le code doit etre egale a 3");
+        if(!code.matches("[A-Z]{2}")) {
+            throw new CodePaysInvalide("Le code doit être composé de 2 lettres majuscules");
         }
-        if(nom == null || nom.trim().isEmpty()){
-            throw  new NomPaysInvalide("Le code doit etre egale a 3");
+        if(nom == null || nom.trim().isEmpty()) {
+            throw new NomPaysInvalide("Le nom ne peut pas être vide");
         }
-        if(devise == null){
-            throw  new DevisePaysInvalide("Le Devise ne doit pas etre null");
+        if(devise == null) {
+            throw new DevisePaysInvalide("La devise ne doit pas être null");
         }
-        this.code=code;
-        this.nom=nom;
-        this.devise=devise;
+        this.code = code;
+        this.nom = nom;
+        this.devise = devise;
     }
 
     public String getCode() {

@@ -8,6 +8,6 @@ import java.util.Map;
 public interface TauxCachePort {
     TauxOfficiel obtenirTaux(String codePays);
     Map<String, TauxOfficiel> obtenirToutlesTaux();
-    Map<String, TauxOfficiel> sauvegarderToutlesTaux(Map<String, TauxOfficiel> taux);
+    void sauvegarderToutlesTaux(Map<String, TauxOfficiel> taux);
 
 }

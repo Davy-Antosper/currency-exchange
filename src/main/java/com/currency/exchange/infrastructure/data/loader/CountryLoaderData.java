@@ -7,36 +7,33 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.Reader;
+import java.io.*;
 import java.lang.reflect.Type;
 import java.util.List;
 
+@Component
 public class CountryLoaderData implements CountryLoaderPort {
 
     private static final Logger log = LoggerFactory.getLogger(CountryLoaderData.class);
 
     @Override
     public List<PaysJson> chargerTousLesPays() {
-        List<PaysJson> paysJsons;
-        try {
-        String path="./pays.json";
-            log.info("Chargement du fichier {}",path);
+        log.info("Chargement du fichier pays.json depuis les ressources");
+        try (InputStream is = getClass().getResourceAsStream("/pays.json")) {
+            if (is == null) {
+                throw new FileNotFoundException("pays.json introuvable dans resources");
+            }
+            Reader reader = new InputStreamReader(is);
             Gson gson = new Gson();
-        Reader reader = new FileReader(path);
             Type listType = new TypeToken<List<PaysJson>>(){}.getType();
-             paysJsons = gson.fromJson(reader, listType);
-        log.info("Chargement reussi: {} pays trouve",paysJsons.size());
-        } catch (FileNotFoundException e) {
-            log.error("Fichier pays.json introuvable", e);
-            throw new PaysDataAccessException("Fichier des pays introuvable");
-        }catch (Exception e){
-            log.error("Erreur inattendue lors du chargement du fichier", e);
-            throw new PaysDataAccessException("Fichier des pays introuvable");
+            List<PaysJson> paysJsons = gson.fromJson(reader, listType);
+            log.info("Chargement réussi : {} pays trouvés", paysJsons.size());
+            return paysJsons;
+        } catch (IOException e) {
+            log.error("Erreur lors du chargement du fichier pays.json", e);
+            throw new PaysDataAccessException("Erreur de lecture du fichier pays");
         }
-
-        return  paysJsons;
     }
 }
