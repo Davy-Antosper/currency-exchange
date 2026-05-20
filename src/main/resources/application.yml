@@ -4,8 +4,8 @@ spring:
 
   datasource:
    url: jdbc:postgresql://localhost:5432/currency_exchange
-   username: postgres
-   password: Ishd@ntos096
+   username: ${DB_NAME}
+   password: ${DB_PASSWORD}
    driver-class-name: org.postgresql.Driver
   jpa:
    hibernate:
@@ -14,4 +14,4 @@ spring:
 
 api:
   exchangerate:
-   url: https://v6.exchangerate-api.com/v6/8fe4dd9939ee85360e069fdb/latest/USD
+   url: "Url-du-site-fournisseur-de-tes-Api"
